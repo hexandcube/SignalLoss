@@ -6,7 +6,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -46,7 +45,7 @@ public class SignalLossClient implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, HUD_LAYER, SignalLossClient::render);
     }
 
-    private static void render(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
+    private static void render(GuiGraphicsExtractor drawContext) {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null || client.player == null) return;
 
@@ -70,7 +69,7 @@ public class SignalLossClient implements ClientModInitializer {
 
         long currentNanoTime = System.nanoTime();
 
-        float deltaSeconds = tickCounter.getGameTimeDeltaTicks() / 20.0f;
+        float deltaSeconds = client.getDeltaTracker().getGameTimeDeltaTicks() / 20.0f;
 
         long nanoDiff = currentNanoTime - lastPacketTime;
         long msSinceLastPacket = nanoDiff / 1_000_000;
@@ -113,7 +112,7 @@ public class SignalLossClient implements ClientModInitializer {
         } else {
             animationProgress -= deltaSeconds * animationSpeed;
         }
-        animationProgress = Mth.clamp(animationProgress, 0f, 1f);
+        animationProgress = Math.clamp(animationProgress, 0f, 1f);
 
         if (animationProgress > 0) {
             double displayTime = isOverThreshold ? lagSeconds : displayedLagTime;

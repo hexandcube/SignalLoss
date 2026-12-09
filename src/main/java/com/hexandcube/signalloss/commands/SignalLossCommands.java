@@ -9,7 +9,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 public class SignalLossCommands {
@@ -130,7 +130,7 @@ public class SignalLossCommands {
 
         config.then(ClientCommands.literal("position")
                 .then(ClientCommands.argument("pos", StringArgumentType.word())
-                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(new String[]{"LEFT", "CENTER", "RIGHT"}, builder))
+                        .suggests((context, builder) -> SuggestionContext.suggest(new String[]{"LEFT", "CENTER", "RIGHT"}, builder))
                         .executes(context -> {
                             String input = StringArgumentType.getString(context, "pos").toUpperCase();
                             try {
